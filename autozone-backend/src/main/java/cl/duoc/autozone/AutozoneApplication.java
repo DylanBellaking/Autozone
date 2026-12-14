@@ -7,7 +7,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 /**
  * Punto de entrada del backend de AUTOZONE.
- * Levanta un servidor web (Tomcat embebido) con la API REST en /api.
+ * Levanta un servidor web (Tomcat embebido) con la API REST en /api/v1 (rutas versionadas).
  */
 @SpringBootApplication(exclude = UserDetailsServiceAutoConfiguration.class)
 @EnableScheduling

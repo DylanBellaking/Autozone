@@ -9,7 +9,7 @@ import TarjetaVehiculo from "../components/TarjetaVehiculo";
 // aquí sus botones llevan a /vehiculos?auto=id (detalle) o ?auto=id&contacto=1 (contacto).
 function Inicio() {
     const navigate = useNavigate();
-    // Los vehículos vienen del backend (GET /api/productos)
+    // Los vehículos vienen del backend (GET /api/v1/productos)
     const { productos, cargando, error } = useProductos();
     const destacados = productos.slice(0, 3);
 

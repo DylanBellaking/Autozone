@@ -9,7 +9,7 @@ import { authApi, establecerToken, registrarAlExpirarSesion, renovarSesion } fro
 // ¿Cómo se mantiene la sesión al recargar la página (F5)?
 //   - El JWT de acceso vive solo en memoria (se pierde al recargar).
 //   - El refresh token vive en una cookie HttpOnly que el navegador guarda y JavaScript no puede leer.
-//   - Al cargar la app, si hay indicio de sesión, se llama a POST /api/auth/refresh:
+//   - Al cargar la app, si hay indicio de sesión, se llama a POST /api/v1/auth/refresh:
 //     el backend valida la cookie y entrega un JWT nuevo + los datos del usuario.
 //   - Mientras eso ocurre "cargando" es true, y las rutas protegidas esperan (no expulsan al usuario).
 //   - Un temporizador renueva el JWT un minuto antes de que expire.

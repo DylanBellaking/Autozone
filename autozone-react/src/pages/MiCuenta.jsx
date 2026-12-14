@@ -7,7 +7,7 @@ import { tienePermiso } from "../utils/permisos";
 // PÁGINA: Mi cuenta (cualquier usuario con sesión)
 // =====================================================
 // Muestra los datos de la cuenta y las solicitudes que el usuario envió con su sesión
-// (GET /api/solicitudes/mias: el backend usa el id que viene dentro del JWT,
+// (GET /api/v1/solicitudes/mias: el backend usa el id que viene dentro del JWT,
 // así nadie puede pedir las solicitudes de otra persona).
 function formatearFecha(iso) {
     return new Date(iso).toLocaleString("es-CL", { dateStyle: "short", timeStyle: "short" });

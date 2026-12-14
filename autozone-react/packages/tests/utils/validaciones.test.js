@@ -7,7 +7,7 @@ import {
 // Pruebas de las funciones de validación (lógica pura, sin componentes).
 describe("validarCorreo", () => {
     it("acepta un correo con formato correcto", () => {
-        expect(validarCorreo("ana@correo.cl")).toBe("");
+        expect(validarCorreo("ana@gmail.com")).toBe("");
     });
     it("rechaza un correo vacío", () => {
         expect(validarCorreo("   ")).toBe("El correo es obligatorio.");
@@ -15,6 +15,14 @@ describe("validarCorreo", () => {
     it("rechaza un correo sin @ o sin dominio", () => {
         expect(validarCorreo("anacorreo.cl")).toMatch(/correo válido/);
         expect(validarCorreo("ana@correo")).toMatch(/correo válido/);
+    });
+    it("solo acepta los dominios duoc.cl, profesor.duoc.cl y gmail.com", () => {
+        expect(validarCorreo("ana@duoc.cl")).toBe("");
+        expect(validarCorreo("profe@profesor.duoc.cl")).toBe("");
+        expect(validarCorreo("ana@hotmail.com")).toMatch(/Solo se aceptan/);
+    });
+    it("rechaza un correo de más de 100 caracteres", () => {
+        expect(validarCorreo("a".repeat(95) + "@gmail.com")).toMatch(/100 caracteres/);
     });
 });
 
@@ -64,7 +72,7 @@ describe("validarRun (dígito verificador módulo 11)", () => {
 });
 
 describe("validaciones de formularios completos", () => {
-    const registroValido = { nombre: "Ana Pérez", correo: "ana@correo.cl", telefono: "912345678", contrasena: "123456", confirmacion: "123456" };
+    const registroValido = { nombre: "Ana Pérez", correo: "ana@gmail.com", telefono: "912345678", contrasena: "123456", confirmacion: "123456" };
 
     it("validarRegistro no devuelve errores con datos correctos", () => {
         expect(validarRegistro(registroValido)).toEqual({});
@@ -79,10 +87,10 @@ describe("validaciones de formularios completos", () => {
 
     it("validarLogin, validarContacto y validarConsulta marcan los campos obligatorios", () => {
         expect(validarLogin({ correo: "", contrasena: "" })).toHaveProperty("contrasena");
-        expect(validarContacto({ nombre: "Ana", correo: "a@b.cl", asunto: "Hola", mensaje: "corto" })).toEqual({
+        expect(validarContacto({ nombre: "Ana", correo: "a@gmail.com", asunto: "Hola", mensaje: "corto" })).toEqual({
             mensaje: "El mensaje debe tener al menos 10 caracteres.",
         });
-        expect(validarConsulta({ nombre: "Ana", correo: "a@b.cl", telefono: "123", mensaje: "Me interesa el auto" })).toEqual({
+        expect(validarConsulta({ nombre: "Ana", correo: "a@gmail.com", telefono: "123", mensaje: "Me interesa el auto" })).toEqual({
             telefono: "Ingresa un teléfono válido (solo números, mínimo 8 dígitos).",
         });
     });

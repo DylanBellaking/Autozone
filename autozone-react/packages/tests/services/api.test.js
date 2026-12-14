@@ -6,7 +6,7 @@ describe("services/api.js (cliente de la API REST)", () => {
     it("GET público: lista los productos", async () => {
         const productos = await productosApi.listar();
         expect(productos).toHaveLength(4);
-        expect(fetch).toHaveBeenCalledWith("/api/productos", expect.objectContaining({ method: "GET", credentials: "include" }));
+        expect(fetch).toHaveBeenCalledWith("/api/v1/productos", expect.objectContaining({ method: "GET", credentials: "include" }));
     });
 
     it("envía el JWT en el encabezado Authorization cuando hay sesión", async () => {

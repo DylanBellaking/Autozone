@@ -20,7 +20,7 @@ import java.util.List;
 
 /** Solicitudes de contacto: cualquiera crea; Admin/Vendedor gestionan; Admin elimina. */
 @RestController
-@RequestMapping("/api/solicitudes")
+@RequestMapping("/api/v1/solicitudes")
 @Tag(name = "Solicitudes", description = "\"Contacta al vendedor\" y mensajes de contacto")
 public class SolicitudController {
 

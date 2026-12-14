@@ -55,7 +55,7 @@ function sesion(usuario) {
 
 export async function fetchFalso(url, opciones = {}) {
     const metodo = opciones.method || "GET";
-    const [ruta, consulta] = url.replace(/^.*\/api/, "").split("?");
+    const [ruta, consulta] = url.replace(/^.*\/api\/v1/, "").split("?");
     const cuerpo = opciones.body ? JSON.parse(opciones.body) : undefined;
     db.llamadas.push({ metodo, ruta, cuerpo });
     const token = opciones.headers?.Authorization?.replace("Bearer token-", "");

@@ -86,22 +86,22 @@ describe("Página Admin (rol Admin)", () => {
         await renderAdmin();
         abrir("Usuarios");
         abrir("+ Nuevo usuario");
-        const datos = { "RUN": "12.345.678-9", "Nombre": "Pedro", "Apellidos": "Soto Díaz", "Correo electrónico": "pedro@correo.cl", "Tipo de usuario": "Vendedor", "Región": "Biobío" };
+        const datos = { "RUN": "12.345.678-9", "Nombre": "Pedro", "Apellidos": "Soto Díaz", "Correo electrónico": "pedro@gmail.com", "Tipo de usuario": "Vendedor", "Región": "Biobío" };
         for (const [etiqueta, valor] of Object.entries(datos)) fireEvent.change(screen.getByLabelText(etiqueta), { target: { value: valor } });
         abrir("Guardar usuario");
         expect(screen.getByText("El dígito verificador del RUN no es correcto.")).toBeInTheDocument();
 
         fireEvent.change(screen.getByLabelText("RUN"), { target: { value: "11.111.111-1" } });
         abrir("Guardar usuario");
-        expect(await screen.findByText("pedro@correo.cl")).toBeInTheDocument();
+        expect(await screen.findByText("pedro@gmail.com")).toBeInTheDocument();
         expect(db.usuarios).toHaveLength(2);
         expect(db.llamadas.at(-1).cuerpo.fechaNacimiento).toBeNull(); // campos vacíos viajan como null
 
-        abrir("Editar pedro@correo.cl");
+        abrir("Editar pedro@gmail.com");
         fireEvent.change(screen.getByLabelText("Tipo de usuario"), { target: { value: "Cliente" } });
         abrir("Guardar usuario");
         expect(await screen.findByText("Usuario actualizado correctamente.")).toBeInTheDocument();
-        expect(db.usuarios.find((u) => u.correo === "pedro@correo.cl").tipoUsuario).toBe("Cliente");
+        expect(db.usuarios.find((u) => u.correo === "pedro@gmail.com").tipoUsuario).toBe("Cliente");
     });
 
     it("no permite que el administrador conectado se elimine a sí mismo", async () => {
@@ -112,17 +112,17 @@ describe("Página Admin (rol Admin)", () => {
 
     it("elimina un usuario cuando se confirma", async () => {
         vi.spyOn(window, "confirm").mockReturnValue(true);
-        agregarUsuario({ run: "11111111-1", nombre: "Luis", apellidos: "Mora", correo: "luis@correo.cl", tipoUsuario: "Cliente" });
+        agregarUsuario({ run: "11111111-1", nombre: "Luis", apellidos: "Mora", correo: "luis@gmail.com", tipoUsuario: "Cliente" });
         await renderAdmin();
         abrir("Usuarios");
-        abrir("Eliminar luis@correo.cl");
+        abrir("Eliminar luis@gmail.com");
         expect(await screen.findByText("Usuario eliminado correctamente.")).toBeInTheDocument();
-        expect(screen.queryByText("luis@correo.cl")).not.toBeInTheDocument();
+        expect(screen.queryByText("luis@gmail.com")).not.toBeInTheDocument();
         expect(db.usuarios).toHaveLength(1);
     });
 
     it("muestra las solicitudes de contacto y permite marcarlas como atendidas", async () => {
-        agregarSolicitud({ tipo: "solicitud", nombre: "Juan", correo: "juan@correo.cl", telefono: "912345678", vehiculo: "2026 BMW Serie 3", financiamiento: true, mensaje: "Me interesa" });
+        agregarSolicitud({ tipo: "solicitud", nombre: "Juan", correo: "juan@gmail.com", telefono: "912345678", vehiculo: "2026 BMW Serie 3", financiamiento: true, mensaje: "Me interesa" });
         await renderAdmin();
         expect(screen.getByTestId("cantidad-solicitudes")).toHaveTextContent("1");
         abrir("Solicitudes (1)");
@@ -161,7 +161,7 @@ describe("Página Admin (rol Vendedor: interfaz restringida)", () => {
 
     it("puede atender solicitudes pero no eliminarlas", async () => {
         agregarUsuario({ ...vendedorPrueba });
-        agregarSolicitud({ tipo: "contacto", nombre: "Rosa", correo: "rosa@correo.cl", asunto: "Horario", mensaje: "Hola" });
+        agregarSolicitud({ tipo: "contacto", nombre: "Rosa", correo: "rosa@gmail.com", asunto: "Horario", mensaje: "Hola" });
         await renderAdmin(vendedorPrueba);
         abrir("Solicitudes (1)");
         expect(screen.queryByRole("button", { name: "Eliminar solicitud de Rosa" })).not.toBeInTheDocument();

@@ -9,7 +9,7 @@ import CampoFormulario from "../components/CampoFormulario";
 // =====================================================
 // PÁGINA: Login (+ recuperar contraseña)
 // =====================================================
-// Usa iniciarSesion() de AuthContext → POST /api/auth/login (el backend valida la clave con BCrypt
+// Usa iniciarSesion() de AuthContext → POST /api/v1/auth/login (el backend valida la clave con BCrypt
 // y responde con el JWT + datos del usuario; el refresh token queda en una cookie HttpOnly).
 // Estado:
 //   modo            → "login" o "recuperar" (qué tarjeta se muestra)

@@ -7,6 +7,6 @@ export const productoPrueba = {
 };
 
 export const adminPrueba = { id: 1, nombre: "Administrador", correo: "admin@duoc.cl", tipoUsuario: "Admin" };
-export const clientePrueba = { id: 2, nombre: "Ana", correo: "ana@correo.cl", tipoUsuario: "Cliente" };
+export const clientePrueba = { id: 2, nombre: "Ana", correo: "ana@gmail.com", tipoUsuario: "Cliente" };
 
 export const vendedorPrueba = { id: 3, nombre: "Valentina", correo: "vendedor@duoc.cl", tipoUsuario: "Vendedor" };

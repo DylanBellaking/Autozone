@@ -20,7 +20,7 @@ function Contacto() {
     const [enviado, setEnviado] = useState(false);
     const [errorGeneral, setErrorGeneral] = useState("");
 
-    // POST /api/solicitudes con tipo "contacto": el administrador lo verá en "Solicitudes".
+    // POST /api/v1/solicitudes con tipo "contacto": el administrador lo verá en "Solicitudes".
     async function enviar(evento) {
         evento.preventDefault();
         setEnviado(false);

@@ -9,7 +9,7 @@ import CampoFormulario from "../components/CampoFormulario";
 // PÁGINA: Registro
 // =====================================================
 // Valida con validarRegistro (nombre, correo, teléfono, contraseña y confirmación).
-// Si todo está bien, lo envía a POST /api/auth/registro (el backend crea un Cliente con la clave cifrada)
+// Si todo está bien, lo envía a POST /api/v1/auth/registro (el backend crea un Cliente con la clave cifrada)
 // y lleva al login con un mensaje.
 const VACIO = { nombre: "", correo: "", telefono: "", contrasena: "", confirmacion: "" };
 

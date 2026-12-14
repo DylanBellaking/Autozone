@@ -13,7 +13,7 @@ import CampoFormulario from "./CampoFormulario";
 // =====================================================
 // La venta NO se hace en la página: el cliente deja sus datos para que un vendedor
 // lo contacte, o elige "Otras formas de contacto" (WhatsApp o llamada).
-// La solicitud se envía a POST /api/solicitudes (si hay sesión, viaja el JWT y queda asociada al cliente).
+// La solicitud se envía a POST /api/v1/solicitudes (si hay sesión, viaja el JWT y queda asociada al cliente).
 // El administrador o vendedor la ve en el panel ("Solicitudes").
 // Props:
 //   producto → vehículo por el que se consulta

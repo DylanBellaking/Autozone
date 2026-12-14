@@ -30,8 +30,8 @@ describe("RutaProtegida", () => {
     });
 
     it("un cliente no tiene el permiso: va a 'Acceso denegado'", async () => {
-        agregarUsuario({ nombre: "Ana", correo: "ana@correo.cl", tipoUsuario: "Cliente" });
-        renderRuta("ana@correo.cl");
+        agregarUsuario({ nombre: "Ana", correo: "ana@gmail.com", tipoUsuario: "Cliente" });
+        renderRuta("ana@gmail.com");
         expect(await screen.findByText("Acceso denegado")).toBeInTheDocument();
     });
 

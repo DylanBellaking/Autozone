@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import VideoEmbebido from "../components/VideoEmbebido";
+import { URL_VIDEO_EMPRESA } from "../data/empresa";
 
 // =====================================================
 // PÁGINA: Nosotros
@@ -21,10 +23,6 @@ function Nosotros() {
                     <p>En AUTOZONE nos dedicamos a ofrecer vehículos de calidad para quienes buscan seguridad, confianza y una experiencia diferente al momento de comprar su próximo automóvil.</p>
                     <p>Nuestro objetivo es ayudarte a encontrar el vehículo que mejor se adapte a tus necesidades, entregando atención personalizada y un servicio confiable.</p>
                     <Link to="/vehiculos" className="boton-nosotros">Ver vehículos</Link>
-                    <figure className="mt-4">
-                        <video controls playsInline preload="metadata" className="w-100 rounded" aria-label="Recorrido por el catálogo y la consulta al vendedor" src="/recorrido.webm" />
-                        <figcaption>Recorrido sin audio. Elige un vehículo, abre Ver detalles y completa el formulario para contactar al vendedor.</figcaption>
-                    </figure>
                 </div>
                 <div className="nosotros-tarjetas">
                     {valores.map((valor) => (
@@ -36,6 +34,11 @@ function Nosotros() {
                     ))}
                 </div>
             </div>
+            <figure className="container my-4">
+                <video controls playsInline preload="metadata" className="w-100 rounded" aria-label="Recorrido por AUTOZONE" src="/recorrido.webm" />
+                <figcaption>Recorrido sin audio. Elige un vehículo, abre su ficha y contacta al vendedor.</figcaption>
+            </figure>
+            <VideoEmbebido url={URL_VIDEO_EMPRESA} titulo="Conoce AUTOZONE en video" />
         </section>
     );
 }

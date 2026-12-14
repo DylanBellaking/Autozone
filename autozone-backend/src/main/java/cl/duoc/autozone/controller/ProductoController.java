@@ -16,7 +16,7 @@ import java.util.List;
 
 /** CRUD de vehículos. Lectura pública; crear/editar/eliminar solo Admin. */
 @RestController
-@RequestMapping("/api/productos")
+@RequestMapping("/api/v1/productos")
 @Tag(name = "Productos", description = "Catálogo de vehículos nuevos (CRUD)")
 public class ProductoController {
 

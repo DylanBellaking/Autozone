@@ -18,9 +18,9 @@ describe("lectura segura de localStorage", () => {
 
 describe("recordar mi información y favoritos", () => {
     it("recuerda los datos de contacto solo si el cliente lo pide", () => {
-        const datos = { nombre: "Ana", correo: "ana@correo.cl", telefono: "912345678", mensaje: "no se guarda" };
+        const datos = { nombre: "Ana", correo: "ana@gmail.com", telefono: "912345678", mensaje: "no se guarda" };
         recordarContacto(datos, true);
-        expect(obtenerContactoRecordado()).toEqual({ nombre: "Ana", correo: "ana@correo.cl", telefono: "912345678" });
+        expect(obtenerContactoRecordado()).toEqual({ nombre: "Ana", correo: "ana@gmail.com", telefono: "912345678" });
         recordarContacto(datos, false);
         expect(obtenerContactoRecordado()).toBeNull();
     });

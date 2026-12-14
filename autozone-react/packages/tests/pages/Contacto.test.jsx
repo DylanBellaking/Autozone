@@ -21,7 +21,7 @@ describe("Página Contacto", () => {
     it("con datos válidos lo envía a la API, limpia el formulario y avisa", async () => {
         render(<Contacto />);
         fireEvent.change(screen.getByLabelText("Nombre"), { target: { value: "Ana" } });
-        fireEvent.change(screen.getByLabelText("Correo"), { target: { value: "ana@correo.cl" } });
+        fireEvent.change(screen.getByLabelText("Correo"), { target: { value: "ana@gmail.com" } });
         fireEvent.change(screen.getByLabelText("Asunto"), { target: { value: "Consulta" } });
         fireEvent.change(screen.getByLabelText("Mensaje"), { target: { value: "Quiero agendar una visita." } });
         fireEvent.click(screen.getByRole("button", { name: "Enviar mensaje" }));

@@ -11,7 +11,7 @@ const renderContacto = (opciones, onCerrar = () => {}) =>
 
 function completar() {
     fireEvent.change(screen.getByLabelText("Nombre completo"), { target: { value: "Ana María" } });
-    fireEvent.change(screen.getByLabelText("Correo electrónico"), { target: { value: "ana@correo.cl" } });
+    fireEvent.change(screen.getByLabelText("Correo electrónico"), { target: { value: "ana@gmail.com" } });
     fireEvent.change(screen.getByLabelText("Teléfono de contacto"), { target: { value: "+56 9 1234 5678" } });
 }
 
@@ -40,9 +40,9 @@ describe("ContactoVendedor", () => {
     });
 
     it("con sesión iniciada completa los datos del cliente y la solicitud queda asociada a su cuenta", async () => {
-        agregarUsuario({ id: 7, nombre: "Ana María", correo: "ana@correo.cl", telefono: "+56 9 1234 5678", tipoUsuario: "Cliente" });
-        renderContacto({ sesion: "ana@correo.cl" });
-        expect(await screen.findByDisplayValue("ana@correo.cl")).toBeInTheDocument();
+        agregarUsuario({ id: 7, nombre: "Ana María", correo: "ana@gmail.com", telefono: "+56 9 1234 5678", tipoUsuario: "Cliente" });
+        renderContacto({ sesion: "ana@gmail.com" });
+        expect(await screen.findByDisplayValue("ana@gmail.com")).toBeInTheDocument();
         fireEvent.click(screen.getByRole("button", { name: "Contacta al vendedor" }));
         await screen.findByText(/Un vendedor te contactará pronto/);
         expect(db.solicitudes[0].usuarioId).toBe(7);
@@ -62,7 +62,7 @@ describe("ContactoVendedor", () => {
         fireEvent.click(screen.getByLabelText("Recordar mi información"));
         fireEvent.click(screen.getByRole("button", { name: "Contacta al vendedor" }));
         await screen.findByText(/Un vendedor te contactará pronto/);
-        expect(obtenerContactoRecordado()).toEqual({ nombre: "Ana María", correo: "ana@correo.cl", telefono: "+56 9 1234 5678" });
+        expect(obtenerContactoRecordado()).toEqual({ nombre: "Ana María", correo: "ana@gmail.com", telefono: "+56 9 1234 5678" });
         unmount();
         renderContacto();
         expect(screen.getByLabelText("Nombre completo")).toHaveValue("Ana María");

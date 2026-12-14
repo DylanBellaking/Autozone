@@ -4,7 +4,7 @@ import { productosApi } from "../services/api";
 // =====================================================
 // HOOK PERSONALIZADO: useProductos
 // =====================================================
-// Carga el catálogo desde el backend (GET /api/productos).
+// Carga el catálogo desde el backend (GET /api/v1/productos).
 // Devuelve { productos, cargando, error }.
 export default function useProductos() {
     const [productos, setProductos] = useState([]);

@@ -93,23 +93,23 @@ refresh_tokens (id, token_hash[SHA-256] UNIQUE, usuario_id FK, expira_en, revoca
 
 | Método | Ruta | Acceso | Descripción |
 |---|---|---|---|
-| POST | `/api/auth/registro` | Público | Registra un Cliente |
-| POST | `/api/auth/login` | Público | Devuelve JWT + cookie HttpOnly con el refresh token |
-| POST | `/api/auth/refresh` | Cookie | Rota el refresh token y entrega un JWT nuevo |
-| POST | `/api/auth/logout` | Cookie | Revoca el refresh token |
-| GET | `/api/auth/me` | Con sesión | Perfil del usuario |
-| GET | `/api/productos` `?categoria=` | Público | Lista vehículos |
-| GET | `/api/productos/{id}` | Público | Detalle |
-| GET | `/api/productos/categorias` | Público | Categorías |
-| GET | `/api/productos/stock-critico` | Admin, Vendedor | Stock ≤ stock crítico |
-| POST / PUT / DELETE | `/api/productos[/{id}]` | Admin | CRUD de vehículos |
-| GET / POST / PUT / DELETE | `/api/usuarios[/{id}]` | Admin | CRUD de usuarios |
-| POST | `/api/solicitudes` | Público | "Contacta al vendedor" / mensaje de contacto |
-| GET | `/api/solicitudes/mias` | Con sesión | Solicitudes del usuario |
-| GET | `/api/solicitudes[/{id}]` `?estado=` | Admin, Vendedor | Lista / detalle |
-| PATCH | `/api/solicitudes/{id}/estado` | Admin, Vendedor | Pendiente ↔ Atendida |
-| DELETE | `/api/solicitudes/{id}` | Admin | Elimina |
-| GET | `/api/admin/resumen` | Admin, Vendedor | Contadores del panel |
+| POST | `/api/v1/auth/registro` | Público | Registra un Cliente |
+| POST | `/api/v1/auth/login` | Público | Devuelve JWT + cookie HttpOnly con el refresh token |
+| POST | `/api/v1/auth/refresh` | Cookie | Rota el refresh token y entrega un JWT nuevo |
+| POST | `/api/v1/auth/logout` | Cookie | Revoca el refresh token |
+| GET | `/api/v1/auth/me` | Con sesión | Perfil del usuario |
+| GET | `/api/v1/productos` `?categoria=` | Público | Lista vehículos |
+| GET | `/api/v1/productos/{id}` | Público | Detalle |
+| GET | `/api/v1/productos/categorias` | Público | Categorías |
+| GET | `/api/v1/productos/stock-critico` | Admin, Vendedor | Stock ≤ stock crítico |
+| POST / PUT / DELETE | `/api/v1/productos[/{id}]` | Admin | CRUD de vehículos |
+| GET / POST / PUT / DELETE | `/api/v1/usuarios[/{id}]` | Admin | CRUD de usuarios |
+| POST | `/api/v1/solicitudes` | Público | "Contacta al vendedor" / mensaje de contacto |
+| GET | `/api/v1/solicitudes/mias` | Con sesión | Solicitudes del usuario |
+| GET | `/api/v1/solicitudes[/{id}]` `?estado=` | Admin, Vendedor | Lista / detalle |
+| PATCH | `/api/v1/solicitudes/{id}/estado` | Admin, Vendedor | Pendiente ↔ Atendida |
+| DELETE | `/api/v1/solicitudes/{id}` | Admin | Elimina |
+| GET | `/api/v1/admin/resumen` | Admin, Vendedor | Contadores del panel |
 
 Errores con formato único: `{ "estado": 409, "mensaje": "Ya existe un producto con ese código.", "errores": { "codigo": "..." } }`.
 
@@ -127,7 +127,7 @@ Errores con formato único: `{ "estado": 409, "mensaje": "Ya existe un producto 
 ## Seguridad (JWT)
 
 - **Access token** JWT firmado HS256, vida de 15 min, con `sub` (correo), `uid`, `nombre`, `rol`, `iss`, `jti`.
-- **Refresh token** aleatorio de 64 bytes, vida de 7 días, en cookie `HttpOnly; SameSite=Strict; Path=/api/auth`.
+- **Refresh token** aleatorio de 64 bytes, vida de 7 días, en cookie `HttpOnly; SameSite=Strict; Path=/api/v1/auth`.
   En la base solo se guarda su hash SHA-256.
 - **Rotación**: cada `/refresh` revoca el token usado y entrega uno nuevo. Si se reutiliza un token revocado
   (posible robo), se revocan todas las sesiones del usuario.

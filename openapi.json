@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "AUTOZONE API",
-    "description": "API REST de la automotora AUTOZONE: catálogo de vehículos, usuarios con roles (Admin, Vendedor, Cliente), solicitudes de contacto y autenticación con JWT.\n\n**Cómo probar:** ejecuta `POST /api/auth/login` con `admin@duoc.cl` / `123456`, copia `accessToken` y pégalo en **Authorize**.",
+    "description": "API REST de la automotora AUTOZONE: catálogo de vehículos, usuarios con roles (Admin, Vendedor, Cliente), solicitudes de contacto y autenticación con JWT.\n\n**Cómo probar:** ejecuta `POST /api/v1/auth/login` con `admin@duoc.cl` / `123456`, copia `accessToken` y pégalo en **Authorize**.",
     "contact": {
       "name": "Equipo AUTOZONE - Duoc UC"
     },
@@ -11,7 +11,7 @@
   "servers": [
     {
       "url": "http://localhost:18473",
-      "description": "Docker local"
+      "description": "Generated server url"
     }
   ],
   "tags": [
@@ -37,7 +37,7 @@
     }
   ],
   "paths": {
-    "/api/usuarios/{id}": {
+    "/api/v1/usuarios/{id}": {
       "get": {
         "tags": [
           "Usuarios"
@@ -149,7 +149,7 @@
         ]
       }
     },
-    "/api/productos/{id}": {
+    "/api/v1/productos/{id}": {
       "get": {
         "tags": [
           "Productos"
@@ -257,7 +257,7 @@
         ]
       }
     },
-    "/api/usuarios": {
+    "/api/v1/usuarios": {
       "get": {
         "tags": [
           "Usuarios"
@@ -321,7 +321,7 @@
         ]
       }
     },
-    "/api/solicitudes": {
+    "/api/v1/solicitudes": {
       "get": {
         "tags": [
           "Solicitudes"
@@ -396,7 +396,7 @@
         }
       }
     },
-    "/api/productos": {
+    "/api/v1/productos": {
       "get": {
         "tags": [
           "Productos"
@@ -467,7 +467,7 @@
         ]
       }
     },
-    "/api/auth/registro": {
+    "/api/v1/auth/registro": {
       "post": {
         "tags": [
           "Autenticación"
@@ -499,7 +499,7 @@
         }
       }
     },
-    "/api/auth/refresh": {
+    "/api/v1/auth/refresh": {
       "post": {
         "tags": [
           "Autenticación"
@@ -521,7 +521,7 @@
         }
       }
     },
-    "/api/auth/logout": {
+    "/api/v1/auth/logout": {
       "post": {
         "tags": [
           "Autenticación"
@@ -536,7 +536,7 @@
         }
       }
     },
-    "/api/auth/login": {
+    "/api/v1/auth/login": {
       "post": {
         "tags": [
           "Autenticación"
@@ -568,7 +568,7 @@
         }
       }
     },
-    "/api/solicitudes/{id}/estado": {
+    "/api/v1/solicitudes/{id}/estado": {
       "patch": {
         "tags": [
           "Solicitudes"
@@ -616,7 +616,7 @@
         ]
       }
     },
-    "/api/solicitudes/{id}": {
+    "/api/v1/solicitudes/{id}": {
       "get": {
         "tags": [
           "Solicitudes"
@@ -683,7 +683,7 @@
         ]
       }
     },
-    "/api/solicitudes/mias": {
+    "/api/v1/solicitudes/mias": {
       "get": {
         "tags": [
           "Solicitudes"
@@ -713,7 +713,7 @@
         ]
       }
     },
-    "/api/productos/stock-critico": {
+    "/api/v1/productos/stock-critico": {
       "get": {
         "tags": [
           "Productos"
@@ -743,7 +743,7 @@
         ]
       }
     },
-    "/api/productos/categorias": {
+    "/api/v1/productos/categorias": {
       "get": {
         "tags": [
           "Productos"
@@ -768,7 +768,7 @@
         }
       }
     },
-    "/api/auth/me": {
+    "/api/v1/auth/me": {
       "get": {
         "tags": [
           "Autenticación"
@@ -795,7 +795,7 @@
         ]
       }
     },
-    "/api/admin/resumen": {
+    "/api/v1/admin/resumen": {
       "get": {
         "tags": [
           "Panel"
@@ -1374,7 +1374,7 @@
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",
-        "description": "Token de acceso obtenido en /api/auth/login",
+        "description": "Token de acceso obtenido en /api/v1/auth/login",
         "scheme": "bearer",
         "bearerFormat": "JWT"
       }

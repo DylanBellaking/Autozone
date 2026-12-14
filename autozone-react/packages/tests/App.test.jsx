@@ -37,8 +37,8 @@ describe("App (navegación con React Router)", () => {
     });
 
     it("un cliente que entra a /admin ve 'Acceso denegado'", async () => {
-        agregarUsuario({ nombre: "Ana", correo: "ana@correo.cl", tipoUsuario: "Cliente" });
-        renderApp("/admin", "ana@correo.cl");
+        agregarUsuario({ nombre: "Ana", correo: "ana@gmail.com", tipoUsuario: "Cliente" });
+        renderApp("/admin", "ana@gmail.com");
         expect(await screen.findByRole("heading", { name: "Acceso denegado" })).toBeInTheDocument();
     });
 

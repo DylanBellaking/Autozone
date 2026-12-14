@@ -2,6 +2,8 @@
 
 Proyecto de Desarrollo Fullstack II de Duoc UC. El catálogo permite comparar vehículos, contactar al vendedor y seguir las consultas desde una cuenta. El panel separa las funciones de administración y ventas.
 
+La API usa el prefijo `/api/v1`. Con Docker activo, consulta el [catálogo en JSON](http://localhost:18473/api/v1/productos).
+
 ## Código del proyecto
 
 | Componente | Carpeta | Tecnologías |

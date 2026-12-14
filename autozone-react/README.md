@@ -95,7 +95,7 @@ src/
 
 ## Pruebas unitarias
 
-Los 26 archivos de pruebas (`*.test.js` / `*.test.jsx`) están separados del código de la aplicación en el workspace npm `@autozone/tests`:
+Los 27 archivos de pruebas (`*.test.js` / `*.test.jsx`) están separados del código de la aplicación en el workspace npm `@autozone/tests`:
 
 ```text
 packages/tests/
@@ -114,7 +114,7 @@ Ejecuta `npm install` desde la raíz para instalar ambos packages. Los comandos 
 
 Los siguientes archivos se encuentran dentro de `packages/tests`:
 
-La evaluación del 13 de diciembre de 2026 registró 141 pruebas aprobadas y un 93,49 % de cobertura de líneas. Para repetir la medición usa npm run coverage.
+La evaluación del 14 de diciembre de 2026 registró 146 pruebas aprobadas y un 93,63 % de cobertura de líneas. Para repetir la medición usa npm run coverage.
 
 ## Integración con el backend (Spring Boot)
 

@@ -42,7 +42,7 @@ describe("Página Vehículos (autos nuevos)", () => {
         fireEvent.click(screen.getAllByRole("button", { name: "✉ Contactar vendedor" })[0]);
         const ventana = screen.getByRole("dialog", { name: "Contacta al vendedor(a)" });
         fireEvent.change(within(ventana).getByLabelText("Nombre completo"), { target: { value: "Juan Pérez" } });
-        fireEvent.change(within(ventana).getByLabelText("Correo electrónico"), { target: { value: "juan@correo.cl" } });
+        fireEvent.change(within(ventana).getByLabelText("Correo electrónico"), { target: { value: "juan@gmail.com" } });
         fireEvent.change(within(ventana).getByLabelText("Teléfono de contacto"), { target: { value: "912345678" } });
         fireEvent.click(within(ventana).getByRole("button", { name: "Contacta al vendedor" }));
         expect(await screen.findByText(/Un vendedor te contactará pronto/)).toBeInTheDocument();

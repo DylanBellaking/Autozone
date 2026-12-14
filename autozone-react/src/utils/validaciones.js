@@ -18,10 +18,17 @@ export function validarNombre(nombre) {
     return validarTexto(nombre, 3, "El nombre debe tener al menos 3 caracteres.");
 }
 
+// Regla del cliente (Anexo 1): solo se aceptan correos de estos dominios.
+export const DOMINIOS_PERMITIDOS = ["duoc.cl", "profesor.duoc.cl", "gmail.com"];
+export const LARGO_MAXIMO_CORREO = 100;
+
 export function validarCorreo(correo) {
     const valor = String(correo ?? "").trim();
     if (valor === "") return "El correo es obligatorio.";
-    if (!FORMATO_CORREO.test(valor)) return "Ingresa un correo válido. Ejemplo: nombre@correo.cl";
+    if (valor.length > LARGO_MAXIMO_CORREO) return `El correo no puede superar los ${LARGO_MAXIMO_CORREO} caracteres.`;
+    if (!FORMATO_CORREO.test(valor)) return "Ingresa un correo válido. Ejemplo: nombre@gmail.com";
+    const dominio = valor.split("@")[1].toLowerCase();
+    if (!DOMINIOS_PERMITIDOS.includes(dominio)) return "Solo se aceptan correos @duoc.cl, @profesor.duoc.cl o @gmail.com.";
     return "";
 }
 

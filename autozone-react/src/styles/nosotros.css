@@ -199,3 +199,6 @@
 }
 
 
+
+.nosotros { flex-direction: column; }
+.nosotros figure { max-width: 850px; color: white; }

@@ -25,11 +25,11 @@ import java.time.Duration;
 /**
  * Endpoints de autenticación.
  * El access token (JWT) va en el cuerpo de la respuesta y el frontend lo guarda en memoria.
- * El refresh token va en una cookie HttpOnly + SameSite=Strict limitada a /api/auth:
+ * El refresh token va en una cookie HttpOnly + SameSite=Strict limitada a /api/v1/auth:
  * JavaScript no puede leerla (protege contra XSS) y el navegador no la envía desde otros sitios (CSRF).
  */
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/api/v1/auth")
 @Tag(name = "Autenticación", description = "Registro, login, renovación de token (refresh) y cierre de sesión")
 public class AuthController {
 
@@ -97,7 +97,7 @@ public class AuthController {
                 .httpOnly(true)
                 .secure(cookieSegura)
                 .sameSite("Strict")
-                .path("/api/auth")
+                .path("/api/v1/auth")
                 .maxAge(duracion)
                 .build();
     }

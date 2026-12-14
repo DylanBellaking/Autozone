@@ -17,7 +17,7 @@ import java.util.List;
 
 /** CRUD de usuarios. Todo el controlador es solo para Admin. */
 @RestController
-@RequestMapping("/api/usuarios")
+@RequestMapping("/api/v1/usuarios")
 @PreAuthorize("hasRole('ADMIN')")
 @SecurityRequirement(name = "bearerAuth")
 @Tag(name = "Usuarios", description = "Mantención de usuarios y roles (solo Admin)")

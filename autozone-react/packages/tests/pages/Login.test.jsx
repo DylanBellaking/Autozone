@@ -52,30 +52,30 @@ describe("Página Login", () => {
     });
 
     it("un cliente va al inicio", async () => {
-        agregarUsuario({ nombre: "Ana", correo: "ana@correo.cl", tipoUsuario: "Cliente" });
+        agregarUsuario({ nombre: "Ana", correo: "ana@gmail.com", tipoUsuario: "Cliente" });
         renderLogin();
-        ingresar("ana@correo.cl", "123456");
+        ingresar("ana@gmail.com", "123456");
         expect(await screen.findByText("Inicio")).toBeInTheDocument();
     });
 
     it("si venía de una página protegida, vuelve a ella después del login", async () => {
-        agregarUsuario({ nombre: "Ana", correo: "ana@correo.cl", tipoUsuario: "Cliente" });
+        agregarUsuario({ nombre: "Ana", correo: "ana@gmail.com", tipoUsuario: "Cliente" });
         renderLogin({ desde: "/mi-cuenta", permiso: "verMiCuenta" });
-        ingresar("ana@correo.cl", "123456");
+        ingresar("ana@gmail.com", "123456");
         expect(await screen.findByText("Mi cuenta")).toBeInTheDocument();
     });
 
     it("si venía del panel pero es Cliente, no lo manda a una página prohibida: va al inicio", async () => {
-        agregarUsuario({ nombre: "Ana", correo: "ana@correo.cl", tipoUsuario: "Cliente" });
+        agregarUsuario({ nombre: "Ana", correo: "ana@gmail.com", tipoUsuario: "Cliente" });
         renderLogin({ desde: "/admin", permiso: "verPanel" });
-        ingresar("ana@correo.cl", "123456");
+        ingresar("ana@gmail.com", "123456");
         expect(await screen.findByText("Inicio")).toBeInTheDocument();
     });
 
     it("permite pasar al formulario de recuperar contraseña", () => {
         renderLogin();
         fireEvent.click(screen.getByRole("button", { name: "¿Olvidaste tu contraseña?" }));
-        fireEvent.change(screen.getByLabelText("Correo electrónico"), { target: { value: "ana@correo.cl" } });
+        fireEvent.change(screen.getByLabelText("Correo electrónico"), { target: { value: "ana@gmail.com" } });
         fireEvent.click(screen.getByRole("button", { name: "Recuperar contraseña" }));
         expect(screen.getByRole("status")).toHaveTextContent("te enviaremos instrucciones");
     });

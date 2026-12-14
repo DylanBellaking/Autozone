@@ -2,7 +2,7 @@
 // CLIENTE DE LA API REST (backend Spring Boot)
 // =====================================================
 // Todas las llamadas al backend pasan por aquí. Este módulo:
-//   1. Arma la URL (VITE_API_URL o "/api", que Nginx/Vite redirigen al backend).
+//   1. Arma la URL (VITE_API_URL o "/api/v1", que Nginx/Vite redirigen al backend).
 //   2. Agrega el encabezado "Authorization: Bearer <JWT>" si hay sesión.
 //   3. Envía las cookies (credentials: "include") para que viaje el refresh token HttpOnly.
 //   4. Si el backend responde 401 (token vencido), renueva el token UNA vez y repite la petición.
@@ -12,7 +12,7 @@
 // nunca en localStorage. Así un script malicioso (XSS) no puede robarlo leyendo el almacenamiento.
 // Al recargar la página se pierde, y se recupera llamando a /auth/refresh con la cookie HttpOnly.
 
-export const URL_API = (import.meta.env.VITE_API_URL || "/api").replace(/\/$/, "");
+export const URL_API = (import.meta.env.VITE_API_URL || "/api/v1").replace(/\/$/, "");
 
 let tokenAcceso = null;
 let alExpirarSesion = () => {};

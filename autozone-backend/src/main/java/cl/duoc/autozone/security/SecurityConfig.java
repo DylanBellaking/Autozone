@@ -28,7 +28,7 @@ import java.util.Map;
  * Configuración de seguridad:
  * - API sin estado (STATELESS): no hay sesión en el servidor, cada petición trae su JWT.
  * - CSRF desactivado para la API porque no se usan cookies para autenticar las peticiones de datos
- *   (la cookie del refresh token es SameSite=Strict y solo viaja a /api/auth).
+ *   (la cookie del refresh token es SameSite=Strict y solo viaja a /api/v1/auth).
  * - Reglas de acceso por rol para cada grupo de endpoints.
  */
 @Configuration
@@ -56,19 +56,19 @@ public class SecurityConfig {
                         // Documentación y estado del servicio
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/actuator/health").permitAll()
                         // Autenticación (login, registro, renovar token, cerrar sesión)
-                        .requestMatchers("/api/auth/login", "/api/auth/registro", "/api/auth/refresh", "/api/auth/logout").permitAll()
+                        .requestMatchers("/api/v1/auth/login", "/api/v1/auth/registro", "/api/v1/auth/refresh", "/api/v1/auth/logout").permitAll()
                         // Catálogo público (lectura)
-                        .requestMatchers(HttpMethod.GET, "/api/productos", "/api/productos/categorias", "/api/productos/{id}").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/productos", "/api/v1/productos/categorias", "/api/v1/productos/{id}").permitAll()
                         // Cualquier visitante puede pedir que lo contacten
-                        .requestMatchers(HttpMethod.POST, "/api/solicitudes").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/solicitudes").permitAll()
                         // Clientes con sesión: ver sus propias solicitudes
-                        .requestMatchers(HttpMethod.GET, "/api/solicitudes/mias").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/solicitudes/mias").authenticated()
                         // Gestión de solicitudes: administradores y vendedores
-                        .requestMatchers(HttpMethod.GET, "/api/solicitudes/**", "/api/productos/stock-critico").hasAnyRole("ADMIN", "VENDEDOR")
-                        .requestMatchers(HttpMethod.PATCH, "/api/solicitudes/*/estado").hasAnyRole("ADMIN", "VENDEDOR")
-                        .requestMatchers(HttpMethod.GET, "/api/admin/resumen").hasAnyRole("ADMIN", "VENDEDOR")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/solicitudes/**", "/api/v1/productos/stock-critico").hasAnyRole("ADMIN", "VENDEDOR")
+                        .requestMatchers(HttpMethod.PATCH, "/api/v1/solicitudes/*/estado").hasAnyRole("ADMIN", "VENDEDOR")
+                        .requestMatchers(HttpMethod.GET, "/api/v1/admin/resumen").hasAnyRole("ADMIN", "VENDEDOR")
                         // Mantención de productos, usuarios y borrado de solicitudes: solo administradores
-                        .requestMatchers("/api/productos/**", "/api/usuarios/**", "/api/solicitudes/**").hasRole("ADMIN")
+                        .requestMatchers("/api/v1/productos/**", "/api/v1/usuarios/**", "/api/v1/solicitudes/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e
                         // 401: no hay token o es inválido / expiró

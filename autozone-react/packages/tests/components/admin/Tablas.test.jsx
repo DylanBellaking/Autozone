@@ -40,18 +40,18 @@ describe("TablaUsuarios", () => {
         expect(screen.getByText("CLIENTE")).not.toHaveClass("rol-admin");
         expect(screen.getAllByText("—")).toHaveLength(2);
         expect(screen.getByRole("button", { name: "Eliminar admin@duoc.cl" })).toBeDisabled();
-        fireEvent.click(screen.getByRole("button", { name: "Eliminar ana@correo.cl" }));
+        fireEvent.click(screen.getByRole("button", { name: "Eliminar ana@gmail.com" }));
         expect(onEliminar).toHaveBeenCalledWith(clientePrueba);
     });
 });
 
 describe("TablaSolicitudes", () => {
     const solicitud = {
-        id: "m1", tipo: "solicitud", fecha: "2026-01-10T10:00:00.000Z", nombre: "Ana", correo: "ana@correo.cl",
+        id: "m1", tipo: "solicitud", fecha: "2026-01-10T10:00:00.000Z", nombre: "Ana", correo: "ana@gmail.com",
         telefono: "+56911112222", vehiculo: "BMW Serie 3", financiamiento: true, mensaje: "Me interesa", estado: "Pendiente",
     };
     const contacto = {
-        id: "m2", tipo: "contacto", fecha: "2026-02-10T10:00:00.000Z", nombre: "Pedro", correo: "pedro@correo.cl",
+        id: "m2", tipo: "contacto", fecha: "2026-02-10T10:00:00.000Z", nombre: "Pedro", correo: "pedro@gmail.com",
         asunto: "Horarios", mensaje: "¿Abren el sábado?", estado: "Atendida",
     };
 
