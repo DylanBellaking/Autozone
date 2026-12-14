@@ -1,0 +1,59 @@
+# =====================================================
+# Configuración del backend AUTOZONE
+# Los valores ${VARIABLE:por_defecto} se pueden cambiar con variables de entorno
+# (docker-compose.yml las define para el contenedor).
+# =====================================================
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: autozone-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/autozone?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago&characterEncoding=UTF-8}
+    username: ${DB_USER:autozone}
+    password: ${DB_PASSWORD:autozone123}
+    # Si MySQL se cae, cada petición espera como máximo 5 s y responde 503 (no se queda colgada).
+    # HikariCP descarta las conexiones rotas y abre nuevas cuando la base vuelve.
+    hikari:
+      connection-timeout: 5000
+      validation-timeout: 3000
+      keepalive-time: 60000
+  jpa:
+    # update: Hibernate crea/actualiza las tablas a partir de las entidades (@Entity)
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  jackson:
+    time-zone: America/Santiago
+
+autozone:
+  jwt:
+    # Clave para firmar los JWT (mínimo 32 caracteres). En producción SIEMPRE se define por variable de entorno.
+    secret: ${JWT_SECRET:clave-de-desarrollo-autozone-cambiar-en-produccion-123456}
+    access-minutos: ${JWT_ACCESS_MINUTOS:15}
+    refresh-dias: ${JWT_REFRESH_DIAS:7}
+  cookie:
+    # true cuando el sitio se sirve con HTTPS
+    segura: ${COOKIE_SEGURA:false}
+  cors:
+    origenes: ${CORS_ORIGENES:http://localhost:5173,http://localhost:4173,http://localhost:23619}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    try-it-out-enabled: true
+  api-docs:
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

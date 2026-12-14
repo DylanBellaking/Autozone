@@ -1,0 +1,43 @@
+# =====================================================
+# CONTENEDOR 2 de 3: BACKEND (API REST Spring Boot)
+#
+# Cada servicio de AUTOZONE tiene su PROPIO docker-compose (proyecto separado):
+#   1. Base de datos → autozone-backend/db/docker-compose.yml   (proyecto "autozone-db")
+#   2. Backend       → este archivo                              (proyecto "autozone-api")
+#   3. Frontend      → autozone-react/docker-compose.yml         (proyecto "autozone-web")
+# Se comunican por la red Docker compartida "autozone-red", que se crea una sola vez:
+#   docker network create autozone-red
+#
+# No hay "depends_on": si la base de datos se cae, este contenedor SIGUE ARRIBA
+# (responde 503 "Base de datos no disponible") y se reconecta solo cuando MySQL vuelve.
+#
+# Levantar:  docker compose up -d --build
+# Detener:   docker compose down
+# Swagger:   http://localhost:18473/swagger-ui.html
+# =====================================================
+name: autozone-api
+
+services:
+  backend:
+    build: .
+    image: autozone-backend:1.0
+    container_name: autozone-backend
+    restart: unless-stopped
+    environment:
+      # "autozone-db" es el nombre del contenedor de MySQL dentro de la red autozone-red
+      DB_URL: jdbc:mysql://autozone-db:3306/autozone?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Santiago&characterEncoding=UTF-8
+      DB_USER: autozone
+      DB_PASSWORD: ${DB_PASSWORD:-autozone123}
+      JWT_SECRET: ${JWT_SECRET:-cambia-esta-clave-secreta-de-autozone-por-una-larga-y-aleatoria}
+      JWT_ACCESS_MINUTOS: 15
+      JWT_REFRESH_DIAS: 7
+      CORS_ORIGENES: http://localhost:23619,http://localhost:5173,http://localhost:4173
+      TZ: America/Santiago
+    ports:
+      # Puerto NO estándar en el PC (no el típico 8080) para no facilitar escaneos
+      - "127.0.0.1:18473:8080"
+    networks: [autozone-red]
+
+networks:
+  autozone-red:
+    external: true

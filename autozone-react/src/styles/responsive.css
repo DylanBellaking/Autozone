@@ -1,0 +1,358 @@
+/* =========================================================
+   31. RESPONSIVE - DETALLE VEHÍCULO
+   ========================================================= */
+
+
+/*
+   Cuando la pantalla es menor a 800px.
+*/
+@media (max-width: 800px) {
+
+    /*
+       El detalle pasa de dos columnas
+       a una sola.
+    */
+    .detalle-contenedor {
+
+        grid-template-columns: 1fr;
+
+        max-height: 90vh;
+
+        overflow-y: auto;
+    }
+
+
+    /*
+       La imagen se hace más pequeña.
+    */
+    .detalle-imagen {
+
+        height: 300px;
+    }
+
+
+    .detalle-informacion {
+
+        padding: 35px 25px;
+    }
+
+
+    .detalle-informacion h2 {
+
+        font-size: 32px;
+    }
+}
+
+
+/* =========================================================
+   32. RESPONSIVE - VEHÍCULOS
+   ========================================================= */
+
+
+@media (max-width: 1100px) {
+
+    /*
+       En pantallas medianas pasamos
+       de 4 a 2 columnas.
+    */
+    .vehiculos-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================================
+   33. RESPONSIVE - CONTACTO / NOSOTROS
+   ========================================================= */
+
+
+@media (max-width: 900px) {
+
+    /*
+       Nosotros pasa a una columna.
+    */
+    .nosotros-contenido {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    /*
+       Contacto pasa a una columna.
+    */
+    .contacto-contenido {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    /*
+       Menor tamaño del título principal.
+    */
+    .contenido h1 {
+
+        font-size: 55px;
+    }
+}
+
+
+/* =========================================================
+   34. RESPONSIVE - MÓVILES
+   ========================================================= */
+
+
+@media (max-width: 600px) {
+
+
+    /*
+       Hero.
+    */
+    .principal {
+
+        padding: 0 25px;
+
+        justify-content: center;
+    }
+
+
+    /*
+       Título.
+    */
+    .contenido h1 {
+
+        font-size: 45px;
+    }
+
+
+    /*
+       Vehículos en una columna.
+    */
+    .vehiculos-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    /*
+       Nosotros tarjetas en una columna.
+    */
+    .nosotros-tarjetas {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    /*
+       Contacto nombre/correo
+       uno debajo del otro.
+    */
+    .fila-formulario {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    /*
+       Formularios.
+    */
+    .consulta-contenedor,
+    .compra-contenedor {
+
+        padding: 35px 25px;
+
+        max-height: 90vh;
+
+        overflow-y: auto;
+    }
+
+
+    /*
+       Confirmación.
+    */
+    .confirmacion-contenedor {
+
+        padding: 35px 25px;
+    }
+
+
+    /*
+       Resumen de compra en una columna.
+    */
+    .resumen-compra {
+
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+
+/* =========================================================
+   BLOGS RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .blogs {
+
+        padding: 100px 5% 70px;
+
+    }
+
+    .blogs-titulo h2 {
+
+        font-size: 32px;
+
+    }
+
+    .blogs-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .detalle-blog {
+
+        padding: 50px 5%;
+
+    }
+
+    .detalle-blog-contenedor > img {
+
+        height: 250px;
+
+    }
+
+    .detalle-blog-contenido {
+
+        padding: 25px;
+
+    }
+
+    .detalle-blog-contenido h2 {
+
+        font-size: 28px;
+
+    }
+
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 950px) {
+
+    .admin-panel {
+        padding: 20px;
+    }
+
+
+    .admin-contenedor {
+        flex-direction: column;
+    }
+
+
+    .admin-sidebar {
+        width: auto;
+
+        border-right: none;
+
+        border-bottom:
+            1px solid rgba(0, 153, 255, 0.14);
+    }
+
+
+    .admin-sidebar-logo {
+        margin-bottom: 25px;
+    }
+
+
+    .admin-sidebar-abajo {
+        margin-top: 20px;
+    }
+
+
+    .admin-nav {
+        flex-direction: row;
+
+        flex-wrap: wrap;
+    }
+
+
+    .admin-resumen {
+        grid-template-columns: 1fr;
+    }
+
+
+    .admin-resumen-item {
+        border-right: none;
+
+        border-bottom:
+            1px solid rgba(255, 255, 255, 0.07);
+    }
+
+
+    .admin-tabla {
+        overflow-x: auto;
+    }
+
+
+    .admin-tabla-header,
+    .admin-tabla-fila {
+        min-width: 800px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .admin-contenido {
+        padding: 25px 20px;
+    }
+
+
+    .admin-header {
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+
+    .admin-header h1 {
+        font-size: 24px;
+    }
+
+
+    .admin-vista-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 18px;
+    }
+}
+
+/* =================================================
+   RESPONSIVE
+================================================= */
+
+@media (max-width: 700px) {
+
+    #formulario-usuario-admin .formulario-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #formulario-usuario-admin .campo-admin-completo {
+        grid-column: auto;
+    }
+
+    #formulario-usuario-admin .formulario-admin-botones {
+        flex-direction: column;
+    }
+
+}

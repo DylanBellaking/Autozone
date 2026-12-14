@@ -1,0 +1,297 @@
+/* =========================================================
+   6. PÁGINA PRINCIPAL / HERO
+   ========================================================= */
+
+
+/*
+   Sección principal de AUTOZONE.
+*/
+.principal {
+
+    /*
+       Permite colocar elementos absolutos
+       dentro de esta sección.
+    */
+    position: relative;
+
+    /*
+       Oculta elementos que salgan de la sección.
+       Se utiliza también para el humo.
+    */
+    overflow: hidden;
+
+    /*
+       Ocupa como mínimo toda la pantalla.
+    */
+    min-height: 100vh;
+
+    /* Fondo base de la sección. La imagen se coloca en ::before
+       para poder aumentar su brillo sin alterar el contenido. */
+    background: #02070d;
+
+    /*
+       Espacio izquierdo del contenido.
+    */
+    padding-left: 8%;
+
+    /*
+       Permite centrar verticalmente el contenido.
+    */
+    display: flex;
+
+    /*
+       Alinea verticalmente.
+    */
+    align-items: center;
+}
+
+/* Imagen de fondo: más visible y menos apagada. */
+.principal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/img/fondo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: brightness(1.0);
+    z-index: 0;
+}
+
+/* Degradado suave para mantener legible el texto. */
+.principal::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(0, 4, 10, 0.42),
+        rgba(0, 5, 12, 0.06)
+    );
+    z-index: 0;
+}
+
+
+/*
+   Contenedor del texto principal.
+*/
+.contenido {
+
+    /*
+       Lo coloca por encima del humo.
+    */
+    position: relative;
+
+    /*
+       Mayor z-index = aparece encima.
+    */
+    z-index: 2;
+
+    /*
+       Ancho máximo del texto.
+    */
+    max-width: 600px;
+}
+
+
+/*
+   Pequeño texto superior.
+*/
+.subtitulo {
+
+    /*
+       Color azul.
+    */
+    color: #008cff;
+
+    /*
+       Tamaño pequeño.
+    */
+    font-size: 14px;
+
+    /*
+       Espaciado entre letras.
+    */
+    letter-spacing: 4px;
+
+    /*
+       Texto en negrita.
+    */
+    font-weight: bold;
+
+    /*
+       Separación inferior.
+    */
+    margin-bottom: 18px;
+}
+
+
+/*
+   Título principal.
+*/
+.contenido h1 {
+
+    /*
+       Tamaño grande.
+    */
+    font-size: 70px;
+
+    /*
+       Altura de línea.
+    */
+    line-height: 1.05;
+
+    /*
+       Espacio inferior.
+    */
+    margin-bottom: 25px;
+
+    /*
+       Color blanco.
+    */
+    color: white;
+}
+
+
+/*
+   Palabra "sueños".
+*/
+.contenido h1 span {
+
+    /*
+       Color azul.
+    */
+    color: #008cff;
+
+    /*
+       Brillo azul.
+    */
+    text-shadow:
+        0 0 10px rgba(0, 140, 255, 0.4);
+}
+
+
+/*
+   Descripción principal.
+*/
+.descripcion {
+
+    /*
+       Color gris claro.
+    */
+    color: #aab6c2;
+
+    /*
+       Tamaño del texto.
+    */
+    font-size: 17px;
+
+    /*
+       Altura de línea.
+    */
+    line-height: 1.7;
+
+    /*
+       Ancho máximo.
+    */
+    max-width: 500px;
+
+    /*
+       Espacio inferior.
+    */
+    margin-bottom: 35px;
+}
+
+
+/* =========================================================
+   7. BOTÓN "VER VEHÍCULOS"
+   ========================================================= */
+
+
+/*
+   Botón principal.
+*/
+.boton {
+
+    /*
+       Permite darle padding y dimensiones
+       aunque sea un enlace.
+    */
+    display: inline-block;
+
+    /*
+       Espacio interno.
+    */
+    padding: 14px 35px;
+
+    /*
+       Fondo azul.
+    */
+    background: #008cff;
+
+    /*
+       Texto blanco.
+    */
+    color: white;
+
+    /*
+       Elimina el subrayado.
+    */
+    text-decoration: none !important;
+
+    /*
+       Tamaño.
+    */
+    font-size: 16px;
+
+    /*
+       Negrita.
+    */
+    font-weight: bold;
+
+    /*
+       Bordes redondeados.
+    */
+    border-radius: 8px;
+
+    /*
+       Indica que es un elemento clickeable.
+    */
+    cursor: pointer;
+
+    /*
+       Animación.
+    */
+    transition: 0.3s ease;
+}
+
+
+/*
+   Hover del botón.
+*/
+.boton:hover {
+
+    /*
+       Azul ligeramente más claro.
+    */
+    background: #009dff;
+
+    /*
+       Elimina cualquier subrayado.
+    */
+    text-decoration: none !important;
+
+    /*
+       Brillo.
+    */
+    box-shadow:
+        0 0 10px #008cff,
+        0 0 20px #008cff,
+        0 0 35px rgba(0, 140, 255, 0.7);
+
+    /*
+       Sube ligeramente.
+    */
+    transform: translateY(-2px);
+}
+

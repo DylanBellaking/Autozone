@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:autozone;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+autozone:
+  jwt:
+    secret: clave-de-pruebas-autozone-con-mas-de-32-caracteres
+    access-minutos: 15
+    refresh-dias: 7
+  cookie:
+    segura: false
+  cors:
+    origenes: http://localhost:5173

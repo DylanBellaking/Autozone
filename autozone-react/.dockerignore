@@ -1,0 +1,9 @@
+node_modules
+packages/tests/node_modules
+dist
+coverage
+packages/tests/coverage
+.git
+
+.env
+.env.*

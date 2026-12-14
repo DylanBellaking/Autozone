@@ -1,0 +1,1383 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AUTOZONE API",
+    "description": "API REST de la automotora AUTOZONE: catálogo de vehículos, usuarios con roles (Admin, Vendedor, Cliente), solicitudes de contacto y autenticación con JWT.\n\n**Cómo probar:** ejecuta `POST /api/auth/login` con `admin@duoc.cl` / `123456`, copia `accessToken` y pégalo en **Authorize**.",
+    "contact": {
+      "name": "Equipo AUTOZONE - Duoc UC"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:18473",
+      "description": "Docker local"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Solicitudes",
+      "description": "\"Contacta al vendedor\" y mensajes de contacto"
+    },
+    {
+      "name": "Autenticación",
+      "description": "Registro, login, renovación de token (refresh) y cierre de sesión"
+    },
+    {
+      "name": "Productos",
+      "description": "Catálogo de vehículos nuevos (CRUD)"
+    },
+    {
+      "name": "Usuarios",
+      "description": "Mantención de usuarios y roles (solo Admin)"
+    },
+    {
+      "name": "Panel",
+      "description": "Indicadores del panel de administración"
+    }
+  ],
+  "paths": {
+    "/api/usuarios/{id}": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Obtener un usuario",
+        "operationId": "obtener",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Actualizar usuario",
+        "description": "Contraseña opcional: si viene vacía se mantiene la actual.",
+        "operationId": "actualizar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Eliminar usuario",
+        "description": "No permite eliminarse a sí mismo ni al último administrador.",
+        "operationId": "eliminar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/productos/{id}": {
+      "get": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Obtener un vehículo",
+        "description": "Público.",
+        "operationId": "obtener_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductoResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Actualizar vehículo",
+        "description": "Solo Admin.",
+        "operationId": "actualizar_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Eliminar vehículo",
+        "description": "Solo Admin. Las solicitudes asociadas se conservan.",
+        "operationId": "eliminar_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/usuarios": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Listar usuarios",
+        "operationId": "listar",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UsuarioResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Crear usuario",
+        "description": "Si no se envía contraseña, la inicial es 123456.",
+        "operationId": "crear",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/solicitudes": {
+      "get": {
+        "tags": [
+          "Solicitudes"
+        ],
+        "summary": "Listar solicitudes",
+        "description": "Admin y Vendedor. Filtro opcional por estado (Pendiente / Atendida).",
+        "operationId": "listar_1",
+        "parameters": [
+          {
+            "name": "estado",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "Pendiente",
+                "Atendida"
+              ]
+            },
+            "example": "Pendiente"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SolicitudResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Solicitudes"
+        ],
+        "summary": "Enviar solicitud o mensaje",
+        "description": "Público. Si se envía con JWT, la solicitud queda asociada al cliente.",
+        "operationId": "crear_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SolicitudRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SolicitudResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/productos": {
+      "get": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Listar vehículos",
+        "description": "Público. Filtro opcional por categoría (Sedán, SUV, Híbrido...).",
+        "operationId": "listar_2",
+        "parameters": [
+          {
+            "name": "categoria",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Sedán"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProductoResponse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Crear vehículo",
+        "description": "Solo Admin.",
+        "operationId": "crear_2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductoResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/auth/registro": {
+      "post": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Registrar un cliente nuevo",
+        "description": "Crea una cuenta con rol Cliente. Responde 409 si el correo ya existe.",
+        "operationId": "registrar",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistroRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Renovar el token de acceso",
+        "description": "Usa la cookie del refresh token, la revoca y entrega un JWT nuevo + una cookie nueva (rotación). Es lo que usa el frontend al recargar la página para recuperar la sesión.",
+        "operationId": "refresh",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Cerrar sesión",
+        "description": "Revoca el refresh token y borra la cookie.",
+        "operationId": "logout",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Iniciar sesión",
+        "description": "Devuelve un JWT de acceso (15 min) y deja el refresh token (7 días) en una cookie HttpOnly.",
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/solicitudes/{id}/estado": {
+      "patch": {
+        "tags": [
+          "Solicitudes"
+        ],
+        "summary": "Cambiar estado",
+        "description": "Admin y Vendedor. Marca la solicitud como Pendiente o Atendida.",
+        "operationId": "cambiarEstado",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstadoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SolicitudResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/solicitudes/{id}": {
+      "get": {
+        "tags": [
+          "Solicitudes"
+        ],
+        "summary": "Obtener una solicitud",
+        "description": "Admin y Vendedor.",
+        "operationId": "obtener_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/SolicitudResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Solicitudes"
+        ],
+        "summary": "Eliminar solicitud",
+        "description": "Solo Admin.",
+        "operationId": "eliminar_2",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/solicitudes/mias": {
+      "get": {
+        "tags": [
+          "Solicitudes"
+        ],
+        "summary": "Mis solicitudes",
+        "description": "Cualquier usuario con sesión: lista solo las suyas.",
+        "operationId": "mias",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SolicitudResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/productos/stock-critico": {
+      "get": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Vehículos con stock crítico",
+        "description": "Admin y Vendedor. Stock menor o igual al stock crítico.",
+        "operationId": "stockCritico",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProductoResponse"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/productos/categorias": {
+      "get": {
+        "tags": [
+          "Productos"
+        ],
+        "summary": "Listar categorías existentes",
+        "description": "Público.",
+        "operationId": "categorias",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "Autenticación"
+        ],
+        "summary": "Perfil del usuario con sesión",
+        "description": "Requiere el JWT en Authorization: Bearer ...",
+        "operationId": "me",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsuarioResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/resumen": {
+      "get": {
+        "tags": [
+          "Panel"
+        ],
+        "summary": "Contadores del panel",
+        "description": "Admin y Vendedor.",
+        "operationId": "resumen",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumenResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UsuarioRequest": {
+        "type": "object",
+        "description": "Creación / edición de usuarios (solo Admin)",
+        "properties": {
+          "run": {
+            "type": "string",
+            "example": "12.345.678-5",
+            "maxLength": 12,
+            "minLength": 0
+          },
+          "nombre": {
+            "type": "string",
+            "example": "Juan",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "apellidos": {
+            "type": "string",
+            "example": "Soto",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "correo": {
+            "type": "string",
+            "format": "email",
+            "example": "juan@duoc.cl",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "contrasena": {
+            "type": "string",
+            "description": "Opcional. Si se omite al crear, la contraseña inicial es 123456",
+            "maxLength": 10,
+            "minLength": 4
+          },
+          "telefono": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 0
+          },
+          "fechaNacimiento": {
+            "type": "string",
+            "format": "date"
+          },
+          "tipoUsuario": {
+            "type": "string",
+            "enum": [
+              "Admin",
+              "Vendedor",
+              "Cliente"
+            ],
+            "example": "Vendedor"
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "comuna": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0
+          },
+          "direccion": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 0
+          }
+        },
+        "required": [
+          "correo",
+          "nombre",
+          "tipoUsuario"
+        ]
+      },
+      "UsuarioResponse": {
+        "type": "object",
+        "description": "Usuario sin datos sensibles",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "run": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "apellidos": {
+            "type": "string"
+          },
+          "correo": {
+            "type": "string"
+          },
+          "telefono": {
+            "type": "string"
+          },
+          "fechaNacimiento": {
+            "type": "string",
+            "format": "date"
+          },
+          "tipoUsuario": {
+            "type": "string",
+            "enum": [
+              "Admin",
+              "Vendedor",
+              "Cliente"
+            ],
+            "example": "Admin"
+          },
+          "region": {
+            "type": "string"
+          },
+          "comuna": {
+            "type": "string"
+          },
+          "direccion": {
+            "type": "string"
+          }
+        }
+      },
+      "ImagenInteriorDto": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string",
+            "minLength": 1
+          },
+          "alt": {
+            "type": "string"
+          },
+          "etiqueta": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "src"
+        ]
+      },
+      "ProductoRequest": {
+        "type": "object",
+        "description": "Creación / edición de vehículos",
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "example": "A005",
+            "maxLength": 10,
+            "minLength": 3
+          },
+          "nombre": {
+            "type": "string",
+            "example": "Kia Sportage",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "marca": {
+            "type": "string",
+            "example": "KIA",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "modelo": {
+            "type": "string",
+            "example": "Sportage",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "version": {
+            "type": "string",
+            "example": "2.0 GSL AUT",
+            "maxLength": 60,
+            "minLength": 0
+          },
+          "anio": {
+            "type": "integer",
+            "format": "int32",
+            "example": 2026,
+            "maximum": 2100,
+            "minimum": 1990
+          },
+          "transmision": {
+            "type": "string",
+            "example": "Automática",
+            "maxLength": 30,
+            "minLength": 0
+          },
+          "combustible": {
+            "type": "string",
+            "example": "Bencina",
+            "maxLength": 30,
+            "minLength": 0
+          },
+          "descripcion": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 0
+          },
+          "precio": {
+            "type": "integer",
+            "format": "int64",
+            "example": 24990000
+          },
+          "stock": {
+            "type": "integer",
+            "format": "int32",
+            "example": 4
+          },
+          "stockCritico": {
+            "type": "integer",
+            "format": "int32",
+            "example": 1
+          },
+          "categoria": {
+            "type": "string",
+            "example": "SUV",
+            "maxLength": 30,
+            "minLength": 0
+          },
+          "imagen": {
+            "type": "string",
+            "example": "/img/auto1.jpg",
+            "maxLength": 300,
+            "minLength": 0
+          },
+          "notaGaleria": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 0
+          },
+          "imagenesInterior": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImagenInteriorDto"
+            }
+          }
+        },
+        "required": [
+          "categoria",
+          "codigo",
+          "nombre",
+          "precio",
+          "stock",
+          "stockCritico"
+        ]
+      },
+      "ProductoResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "codigo": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "marca": {
+            "type": "string"
+          },
+          "modelo": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "condicion": {
+            "type": "string"
+          },
+          "anio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "transmision": {
+            "type": "string"
+          },
+          "combustible": {
+            "type": "string"
+          },
+          "kilometraje": {
+            "type": "string"
+          },
+          "descripcion": {
+            "type": "string"
+          },
+          "precio": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "stock": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stockCritico": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "stockEnNivelCritico": {
+            "type": "boolean"
+          },
+          "categoria": {
+            "type": "string"
+          },
+          "imagen": {
+            "type": "string"
+          },
+          "notaGaleria": {
+            "type": "string"
+          },
+          "imagenesInterior": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImagenInteriorDto"
+            }
+          }
+        }
+      },
+      "SolicitudRequest": {
+        "type": "object",
+        "description": "Solicitud de contacto de un cliente",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "SOLICITUD",
+              "CONTACTO"
+            ],
+            "example": "SOLICITUD"
+          },
+          "productoId": {
+            "type": "integer",
+            "format": "int64",
+            "example": 1
+          },
+          "nombre": {
+            "type": "string",
+            "example": "Ana Rojas",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "correo": {
+            "type": "string",
+            "format": "email",
+            "example": "ana@gmail.com",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "telefono": {
+            "type": "string",
+            "example": "+56 9 8765 4321",
+            "maxLength": 20,
+            "minLength": 0
+          },
+          "asunto": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "mensaje": {
+            "type": "string",
+            "example": "Hola, me interesa este vehículo.",
+            "maxLength": 1000,
+            "minLength": 0
+          },
+          "financiamiento": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "correo",
+          "mensaje",
+          "nombre",
+          "tipo"
+        ]
+      },
+      "SolicitudResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tipo": {
+            "type": "string"
+          },
+          "productoId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "vehiculo": {
+            "type": "string"
+          },
+          "nombre": {
+            "type": "string"
+          },
+          "correo": {
+            "type": "string"
+          },
+          "telefono": {
+            "type": "string"
+          },
+          "asunto": {
+            "type": "string"
+          },
+          "mensaje": {
+            "type": "string"
+          },
+          "financiamiento": {
+            "type": "boolean"
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "Pendiente",
+              "Atendida"
+            ]
+          },
+          "atendidaPor": {
+            "type": "string"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RegistroRequest": {
+        "type": "object",
+        "description": "Datos para que un cliente cree su cuenta",
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "example": "María Pérez",
+            "maxLength": 50,
+            "minLength": 0
+          },
+          "correo": {
+            "type": "string",
+            "format": "email",
+            "example": "maria@gmail.com",
+            "maxLength": 100,
+            "minLength": 0
+          },
+          "telefono": {
+            "type": "string",
+            "example": "+56 9 1234 5678",
+            "maxLength": 20,
+            "minLength": 0
+          },
+          "contrasena": {
+            "type": "string",
+            "example": "clave123",
+            "maxLength": 10,
+            "minLength": 4
+          }
+        },
+        "required": [
+          "contrasena",
+          "correo",
+          "nombre"
+        ]
+      },
+      "AuthResponse": {
+        "type": "object",
+        "description": "Token de acceso + datos públicos del usuario",
+        "properties": {
+          "accessToken": {
+            "type": "string",
+            "description": "JWT para el encabezado Authorization: Bearer ..."
+          },
+          "tipo": {
+            "type": "string",
+            "example": "Bearer"
+          },
+          "expiraEn": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Segundos de vigencia del access token",
+            "example": 900
+          },
+          "usuario": {
+            "$ref": "#/components/schemas/UsuarioResponse"
+          }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "description": "Credenciales para iniciar sesión",
+        "properties": {
+          "correo": {
+            "type": "string",
+            "format": "email",
+            "example": "admin@duoc.cl",
+            "minLength": 1
+          },
+          "contrasena": {
+            "type": "string",
+            "example": "123456",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "contrasena",
+          "correo"
+        ]
+      },
+      "EstadoRequest": {
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string",
+            "enum": [
+              "Pendiente",
+              "Atendida"
+            ],
+            "example": "Atendida"
+          }
+        },
+        "required": [
+          "estado"
+        ]
+      },
+      "ResumenResponse": {
+        "type": "object",
+        "properties": {
+          "productos": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "usuarios": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "solicitudesPendientes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "productosStockCritico": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "description": "Token de acceso obtenido en /api/auth/login",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

@@ -1,0 +1,590 @@
+/* =========================================================
+   ESTILOS NUEVOS DE LA VERSIÓN REACT
+   (navbar de Bootstrap, footer, filtros y ajustes)
+   ========================================================= */
+
+/* El navbar es fijo (fixed-top): el contenido parte debajo de él */
+.contenido-app {
+    min-height: 100vh;
+}
+
+/* Color de respaldo bajo la imagen de fondo fija */
+html,
+body {
+    background-color: #02070d;
+}
+
+/* ---------- Navbar ---------- */
+.menu-autozone {
+    min-height: 80px;
+    background: rgba(0, 0, 0, 0.9);
+    border-bottom: 1px solid rgba(0, 140, 255, 0.35);
+}
+
+.logo-autozone {
+    font-size: 30px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.logo-autozone span { color: #ffffff; }
+.logo-autozone strong { color: #008cff; }
+
+.menu-autozone .nav-link {
+    position: relative;
+    color: #ffffff;
+    font-size: 15px;
+    padding: 8px 14px !important;
+}
+
+.menu-autozone .nav-link:hover,
+.menu-autozone .nav-link.activo {
+    color: #008cff;
+}
+
+/* Línea azul bajo la página actual (pantallas grandes) */
+@media (min-width: 992px) {
+    .menu-autozone .nav-link.activo::after {
+        content: "";
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 0;
+        height: 2px;
+        background: #008cff;
+    }
+}
+
+.saludo-usuario {
+    color: #9db0c6;
+    font-size: 14px;
+}
+
+.boton-sesion {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid #008cff;
+    border-radius: 30px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 14px;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.boton-sesion:hover {
+    background: #008cff;
+    color: #ffffff;
+}
+
+/* Menú desplegado en celular */
+@media (max-width: 991.98px) {
+    .menu-autozone .navbar-collapse {
+        padding: 12px 0 18px;
+    }
+    .zona-sesion {
+        padding-top: 10px;
+        border-top: 1px solid rgba(0, 140, 255, 0.2);
+    }
+}
+
+/* ---------- Ventanas (modales): por encima del navbar ---------- */
+.detalle-auto,
+.consulta,
+.compra,
+.resumen-compra,
+.confirmacion-compra,
+.detalle-blog {
+    z-index: 2000 !important;
+}
+
+/* Botones que antes eran enlaces <a>: se ajusta el estilo por defecto del navegador
+   (los botones traen fondo gris y borde propio; los enlaces no). */
+.detalle-cerrar, .consulta-cerrar, .compra-cerrar, .resumen-cerrar, .cerrar-blog,
+.boton-consultar, .boton-comprar, .boton-confirmar-compra, .boton-confirmacion,
+.boton-blog, .boton-auto, .admin-nav-link, .admin-salir {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.boton-consultar, .boton-confirmacion, .boton-blog, .cerrar-blog {
+    border: none;
+}
+
+.boton-auto {
+    background: transparent;
+}
+
+.detalle-cerrar, .consulta-cerrar, .compra-cerrar, .resumen-cerrar,
+.admin-nav-link, .admin-salir {
+    background: transparent;
+    border: none;
+    line-height: 1;
+}
+
+.boton-auto {
+    display: block;
+}
+
+.stock-detalle {
+    color: #9db0c6;
+    font-size: 14px;
+    margin: 10px 0 0;
+}
+
+/* Etiqueta de stock sobre la foto (usa los colores de Bootstrap) */
+.imagen-auto .etiqueta.badge {
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+/* ---------- Filtros del catálogo ---------- */
+.boton-filtro {
+    padding: 8px 18px;
+    border: 1px solid rgba(0, 140, 255, 0.4);
+    border-radius: 30px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.boton-filtro:hover,
+.boton-filtro.activo {
+    background: #008cff;
+    border-color: #008cff;
+}
+
+/* ---------- Login / registro como página (no ventana flotante) ---------- */
+.pagina-formulario {
+    position: relative !important;
+    inset: auto !important;
+    min-height: 100vh;
+    height: auto !important;
+    padding: 120px 16px 60px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.enlace-boton {
+    border: none;
+    background: none;
+    padding: 0;
+    color: #008cff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.enlace-boton:hover {
+    text-decoration: underline;
+}
+
+/* Los selects y campos de los formularios mantienen el estilo oscuro */
+.campo select,
+.campo-registro select {
+    width: 100%;
+}
+
+/* ---------- Tablas del panel ---------- */
+.tabla-autozone {
+    border: 1px solid rgba(0, 140, 255, 0.15);
+    border-radius: 12px;
+}
+
+.tabla-autozone .table {
+    --bs-table-bg: rgba(8, 18, 30, 0.95);
+    --bs-table-hover-bg: rgba(0, 140, 255, 0.08);
+    font-size: 14px;
+}
+
+.tabla-autozone th {
+    color: #8c9aaa;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.admin-nav-link {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+}
+
+.admin-nav-link.activo {
+    color: #008cff;
+}
+
+.admin-acciones button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* El panel ya tiene el navbar arriba */
+.admin-panel {
+    padding-top: 80px;
+}
+
+/* ---------- Footer ---------- */
+.pie-autozone {
+    padding: 50px 0 25px;
+    background: #01050a;
+    border-top: 1px solid rgba(0, 140, 255, 0.25);
+    color: #ffffff;
+}
+
+.pie-autozone .logo-autozone {
+    font-size: 26px;
+}
+
+.titulo-pie {
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #008cff;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.texto-pie,
+.pie-autozone li {
+    color: #8c9aaa;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.pie-autozone a {
+    color: #c9d6e3;
+    text-decoration: none;
+}
+
+.pie-autozone a:hover {
+    color: #008cff;
+}
+
+.derechos {
+    margin: 30px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: #5d6b7a;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ---------- Página 404 ---------- */
+.pagina-404 {
+    min-height: 70vh;
+    padding: 160px 20px 80px;
+    color: #ffffff;
+}
+
+.pagina-404 h1 {
+    font-size: 90px;
+    color: #008cff;
+}
+
+/* =========================================================
+   TARJETA DE AUTO NUEVO (estilo portal de autos)
+   ========================================================= */
+.imagen-auto .etiqueta-nuevo {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 12px;
+    background: #00d084;
+    color: #02070d;
+    font-size: 12px;
+}
+
+.info-auto {
+    padding: 20px;
+}
+
+.info-auto .titulo-auto {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.version-auto {
+    color: #8c9aaa;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.boton-favorito {
+    border: none;
+    background: transparent;
+    color: #008cff;
+    font-size: 26px;
+    line-height: 1;
+    padding: 0 2px;
+    cursor: pointer;
+}
+
+.boton-favorito.activo {
+    color: #ff4d6d;
+}
+
+.info-auto .precio-auto {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.info-auto .precio-auto strong {
+    font-size: 24px;
+}
+
+.info-auto .precio-auto span {
+    font-size: 13px;
+}
+
+.ficha-auto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    padding: 0 0 14px;
+    margin: 0 0 14px;
+    list-style: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #c9d6e3;
+    font-size: 13px;
+}
+
+.vendedor-auto {
+    color: #8c9aaa;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+.vendedor-auto strong {
+    display: block;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.acciones-auto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.boton-contactar,
+.acciones-auto .boton-auto {
+    width: 100%;
+    padding: 10px 8px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton-contactar {
+    border: 1px solid #008cff;
+    background: transparent;
+    color: #008cff;
+}
+
+.boton-contactar:hover {
+    background: rgba(0, 140, 255, 0.12);
+}
+
+.acciones-auto .boton-auto {
+    border: 1px solid #008cff;
+    background: #008cff;
+    color: #ffffff;
+}
+
+.acciones-auto .boton-auto:hover {
+    background: #0070cc;
+}
+
+/* Botón de chat en la ficha de detalle */
+.boton-chat {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+}
+
+/* =========================================================
+   VENTANA "CONTACTA AL VENDEDOR(A)"
+   ========================================================= */
+.contacto-vendedor {
+    max-width: 560px !important;
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.contacto-vendedor h2 {
+    margin-bottom: 16px;
+}
+
+.casilla-autozone {
+    margin: 4px 0 10px;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+/* Las reglas de los formularios estiran todos los "input": la casilla vuelve a su tamaño */
+.casilla-autozone .form-check-input {
+    width: 1.15em !important;
+    height: 1.15em !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin-top: 0.2em;
+    background-color: transparent;
+    border: 1px solid #29475d !important;
+    border-radius: 0.25em !important;
+    box-shadow: none !important;
+}
+
+.casilla-autozone .form-check-label {
+    margin: 0 !important;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.casilla-autozone .form-check-input:checked {
+    background-color: #008cff;
+    border-color: #008cff !important;
+}
+
+.texto-legal {
+    color: #8c9aaa;
+    font-size: 12px;
+    margin: 8px 0 14px;
+}
+
+.otras-formas {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.otras-formas h3 {
+    color: #ffffff;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.boton-whatsapp,
+.boton-llamar {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 25px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.boton-whatsapp {
+    background: #25d366;
+    color: #02070d;
+}
+
+.boton-whatsapp:hover {
+    background: #1ebe5b;
+    color: #02070d;
+}
+
+.boton-llamar {
+    border: 1px solid #29475d;
+    color: #ffffff;
+}
+
+.boton-llamar:hover {
+    border-color: #008cff;
+    color: #008cff;
+}
+
+/* =========================================================
+   TABLA DE SOLICITUDES (panel admin)
+   ========================================================= */
+.dato-secundario {
+    color: #8c9aaa;
+    font-size: 12px;
+}
+
+.mensaje-celda {
+    max-width: 280px;
+    color: #c9d6e3;
+    font-size: 13px;
+}
+
+.boton-estado {
+    padding: 5px 12px;
+    border: 1px solid #ffb020;
+    border-radius: 20px;
+    background: transparent;
+    color: #ffb020;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.boton-estado.atendida {
+    border-color: #00d084;
+    color: #00d084;
+}
+/* Galería de la ficha: conserva las fotos completas, también en móviles. */
+.carrusel-vehiculo {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 12px;
+}
+
+.carrusel-vehiculo .carousel-inner {
+    flex: 1;
+    min-height: 0;
+}
+
+.carrusel-vehiculo .carousel-item {
+    height: 100%;
+}
+
+.detalle-imagen .carrusel-vehiculo img {
+    object-fit: contain;
+}
+
+.carrusel-controles {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.carrusel-controles .btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #008cff;
+    border-radius: 50%;
+    background: #07325a;
+    color: white;
+}
+
+.carrusel-controles .btn-icon:hover {
+    background: #006ac2;
+}
+
+.carrusel-controles .btn-icon:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+
+/* Página Mi cuenta (deja espacio bajo el menú fijo) */
+.mi-cuenta {
+    padding-top: 130px !important;
+    min-height: 70vh;
+}

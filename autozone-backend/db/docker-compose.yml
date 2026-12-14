@@ -1,0 +1,41 @@
+# =====================================================
+# CONTENEDOR 1 de 3: BASE DE DATOS (MySQL 8.4)
+# Proyecto Docker independiente: si el backend o el frontend se detienen, la base sigue arriba.
+# Requiere la red compartida (una sola vez):  docker network create autozone-red
+#
+# Levantar:  docker compose up -d --build      (desde esta carpeta: autozone-backend/db)
+# Detener:   docker compose down               (agrega -v para BORRAR los datos)
+# Conexión desde el PC: localhost:3307  usuario autozone / autozone123
+# =====================================================
+name: autozone-db
+
+services:
+  db:
+    build: .
+    image: autozone-db:1.0
+    container_name: autozone-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123}
+      MYSQL_DATABASE: autozone
+      MYSQL_USER: autozone
+      MYSQL_PASSWORD: ${DB_PASSWORD:-autozone123}
+      TZ: America/Santiago
+    ports:
+      - "127.0.0.1:3307:3306"
+    volumes:
+      - autozone-datos:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uautozone", "-p${DB_PASSWORD:-autozone123}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [autozone-red]
+
+volumes:
+  autozone-datos:
+    name: autozone-datos
+
+networks:
+  autozone-red:
+    external: true

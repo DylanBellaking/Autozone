@@ -1,0 +1,28 @@
+# =====================================================
+# CONTENEDOR 3 de 3: FRONTEND (React compilado, servido por Nginx)
+# Proyecto Docker independiente. Nginx reenvía /api al contenedor "autozone-backend"
+# por la red compartida "autozone-red" (créala una sola vez: docker network create autozone-red).
+#
+# Si el backend o la base de datos se caen, el sitio SIGUE cargando (muestra un aviso
+# en las secciones que necesitan datos) y vuelve a funcionar solo cuando el backend regresa.
+#
+# Levantar:  docker compose up -d --build
+# Detener:   docker compose down
+# Sitio:     http://localhost:23619
+# =====================================================
+name: autozone-web
+
+services:
+  frontend:
+    build: .
+    image: autozone-frontend:1.0
+    container_name: autozone-frontend
+    restart: unless-stopped
+    ports:
+      # Puerto NO estándar en el PC (no el típico 3000/80) para no facilitar escaneos
+      - "127.0.0.1:23619:80"
+    networks: [autozone-red]
+
+networks:
+  autozone-red:
+    external: true

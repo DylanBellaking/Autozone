@@ -1,0 +1,201 @@
+/* =========================================================
+   26. NOSOTROS
+   ========================================================= */
+
+
+.nosotros {
+
+    min-height: 100vh;
+
+    padding: 110px 7% 50px;
+
+    display: flex;
+
+    align-items: center;
+
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            rgba(2, 7, 13, 0.97),
+            rgba(3, 12, 23, 0.98)
+        );
+}
+
+
+.nosotros-contenido {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 70px;
+
+    align-items: center;
+}
+
+
+/*
+   Subtítulo.
+*/
+.nosotros-subtitulo {
+
+    color: #008cff;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 15px;
+}
+
+
+.nosotros-texto h2 {
+
+    color: white;
+
+    font-size: 44px;
+
+    line-height: 1.15;
+
+    margin-bottom: 25px;
+}
+
+
+.nosotros-texto h2 span {
+
+    color: #008cff;
+}
+
+
+.nosotros-texto p {
+
+    color: #8c9aaa;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+    margin-bottom: 18px;
+}
+
+
+/*
+   Botón Nosotros.
+*/
+.boton-nosotros {
+
+    display: inline-block;
+
+    margin-top: 10px;
+
+    padding: 13px 30px;
+
+    background: #008cff;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 30px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+
+.boton-nosotros:hover {
+
+    background: #009dff;
+
+    box-shadow:
+        0 0 10px #008cff,
+        0 0 20px #008cff,
+        0 0 35px rgba(0, 140, 255, 0.7);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   27. TARJETAS NOSOTROS
+   ========================================================= */
+
+
+.nosotros-tarjetas {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 18px;
+}
+
+
+.tarjeta-nosotros {
+
+    padding: 25px;
+
+    background:
+        rgba(8, 18, 30, 0.8);
+
+    border:
+        1px solid rgba(0, 140, 255, 0.15);
+
+    border-radius: 14px;
+
+    transition: 0.3s ease;
+}
+
+
+.tarjeta-nosotros:hover {
+
+    transform: translateY(-5px);
+
+    border-color:
+        rgba(0, 140, 255, 0.5);
+
+    box-shadow:
+        0 10px 30px rgba(0, 140, 255, 0.1);
+}
+
+
+.icono-nosotros {
+
+    color: #008cff;
+
+    font-size: 30px;
+
+    margin-bottom: 15px;
+}
+
+
+.tarjeta-nosotros h3 {
+
+    color: white;
+
+    font-size: 17px;
+
+    margin-bottom: 10px;
+}
+
+
+.tarjeta-nosotros p {
+
+    color: #8c9aaa;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
